@@ -20,3 +20,5 @@ html{scroll-behavior:smooth}body{background:#f2f6f6}.landing{background:#081c25;
 /* The landing is also a <main>; reset workspace-only sizing. */
 .landing-main{width:100%}
 @media(max-width:700px){.floating-stage{align-self:stretch;width:100%}}
+/* PharmaLead AI — logo mark */
+.landing-logo,.brand-icon{font-size:0!important;background-color:transparent!important;background-image:url('/assets/logo-mark.png')!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;box-shadow:none!important;border-radius:22%!important;overflow:hidden}
