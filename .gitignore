@@ -1,0 +1,4 @@
+pharmalead.db
+*.db-journal
+__pycache__/
+.env
