@@ -68,3 +68,31 @@
  #workspaceApp .legend{min-width:0}
  #workspaceApp .sidebar:before{content:'Swipe menu ↔';position:absolute;top:-17px;right:10px;padding:2px 6px;color:#a6c8b6;background:#0b252dcf;border-radius:5px;font-size:9px;pointer-events:none}
 }
+
+/* Cinematic motion pass. Original image files and content are unchanged. */
+@media (prefers-reduced-motion: no-preference) {
+  .landing:before { animation-duration: 38s; animation-timing-function: cubic-bezier(.45,0,.2,1); }
+  .workspace-image { animation-duration: 42s; animation-timing-function: cubic-bezier(.45,0,.2,1); }
+  .landing-atmosphere:before {
+    content:""; position:absolute; inset:-8%; pointer-events:none;
+    background:radial-gradient(ellipse at 70% 20%,rgba(120,241,198,.10),transparent 38%),radial-gradient(ellipse at 18% 55%,rgba(102,195,201,.05),transparent 42%);
+    animation:ambientLight 16s ease-in-out infinite alternate;
+  }
+  .glass-orbit.orbit-one { animation:orbitOne 24s ease-in-out infinite alternate; }
+  .glass-orbit.orbit-two { animation:orbitTwo 27s ease-in-out infinite alternate; }
+  .score-glass,.action-glass { overflow:hidden; }
+  .score-glass:after,.action-glass:after {
+    content:"";position:absolute;inset:-40% -70%;pointer-events:none;border-radius:inherit;
+    background:linear-gradient(115deg,transparent 42%,rgba(220,255,240,.09) 50%,transparent 58%);
+    transform:translate3d(-38%,0,0);animation:glassLight 15s ease-in-out infinite;
+  }
+  .action-glass:after { animation-delay:-7s; }
+  @keyframes ambientLight { from{opacity:.55;transform:translate3d(0,0,0)} to{opacity:1;transform:translate3d(-1.5%,1%,0)} }
+  @keyframes orbitOne { from{transform:rotate(-20deg) scale(1)} to{transform:rotate(-16deg) scale(1.025)} }
+  @keyframes orbitTwo { from{transform:rotate(20deg) scale(1)} to{transform:rotate(16deg) scale(1.02)} }
+  @keyframes glassLight { 0%,12%{transform:translate3d(-38%,0,0);opacity:0} 30%,65%{opacity:.7} 85%,100%{transform:translate3d(38%,0,0);opacity:0} }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-stage,.workspace-image { translate:none!important; }
+  .landing-atmosphere:before,.glass-orbit,.score-glass:after,.action-glass:after { animation:none!important; }
+}
