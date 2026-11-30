@@ -1,0 +1,76 @@
+/* PharmaLead AI — Assistant chatbot. Additive only; the original design system is untouched. */
+.pl-chat-fab{position:fixed;right:22px;bottom:22px;z-index:10040;width:60px;height:60px;border:0;border-radius:50%;display:grid;place-items:center;color:#0b3a2e;background:linear-gradient(140deg,#8fe1bf 0%,#57c29b 55%,#2f9c77 100%);box-shadow:0 14px 34px #0d3f2f55,0 2px 8px #0d3f2f44,inset 0 1px 1px #ffffffaa;cursor:pointer;transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease}
+.pl-chat-fab:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 20px 44px #0d3f2f66,0 4px 10px #0d3f2f4d,inset 0 1px 1px #ffffffaa}
+.pl-chat-fab:active{transform:scale(.94)}
+.pl-chat-fab:focus-visible{outline:3px solid #e5b04d;outline-offset:3px}
+.pl-fab-glyph{font-size:27px;line-height:1;transform:translateY(-1px)}
+.pl-fab-dot{position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#e5b04d;border:2.5px solid #fdfdf8;box-shadow:0 0 0 2px #e5b04d33}
+.pl-chat-fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #8fe1bf88;animation:plChatPulse 2.6s ease-out infinite;pointer-events:none}
+@keyframes plChatPulse{0%{opacity:.9;transform:scale(1)}70%{opacity:0;transform:scale(1.75)}100%{opacity:0;transform:scale(1.75)}}
+
+.pl-chat-tooltip{position:fixed;right:94px;bottom:36px;z-index:10039;max-width:225px;background:#122e35;color:#cfe9dd;font-size:11px;line-height:1.5;padding:11px 13px;border-radius:12px 12px 4px 12px;box-shadow:0 12px 32px #031b1e55;border:1px solid #2c4a52;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+.pl-chat-tooltip b{color:#8fe1bf;font-weight:700}
+.pl-chat-tooltip.show{opacity:1;transform:translateY(0)}
+
+.pl-chat-panel{position:fixed;right:22px;bottom:96px;z-index:10041;width:min(384px,calc(100vw - 32px));height:min(600px,calc(100vh - 120px));display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#f7faf8;border:1px solid #dfe8e2;box-shadow:0 30px 80px #031b1e59,0 8px 24px #031b1e33;opacity:0;transform:translateY(18px) scale(.96);pointer-events:none;transition:opacity .3s cubic-bezier(.16,1,.3,1),transform .3s cubic-bezier(.16,1,.3,1);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.pl-chat-panel.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+
+.pl-chat-header{display:flex;align-items:center;gap:11px;padding:14px 16px;background:linear-gradient(150deg,#1a3d44 0%,#122e35 60%,#0f262d 100%);border-bottom:1px solid #24424b;position:relative}
+.pl-chat-header::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% -20%,#57c29b33,transparent 55%);pointer-events:none}
+.pl-chat-avatar{position:relative;width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:19px;color:#0b3a2e;background:linear-gradient(145deg,#8fe1bf,#57c29b);box-shadow:inset 0 1px 1px #ffffffaa,0 2px 6px #031b1e66}
+.pl-chat-heading{position:relative;min-width:0}
+.pl-chat-heading strong{display:block;color:#ecfbf4;font-size:13px;letter-spacing:-.2px}
+.pl-chat-heading small{display:flex;align-items:center;gap:6px;color:#8fb3a6;font-size:9px;letter-spacing:.5px;margin-top:3px;text-transform:uppercase;font-weight:700}
+.pl-chat-heading small i{width:6px;height:6px;border-radius:50%;background:#5ee2a8;box-shadow:0 0 8px #5ee2a8;animation:plChatBlink 2.2s ease-in-out infinite}
+@keyframes plChatBlink{0%,100%{opacity:1}50%{opacity:.35}}
+.pl-chat-close{position:relative;margin-left:auto;border:0;background:#ffffff14;color:#a8c8bc;width:30px;height:30px;border-radius:9px;font-size:17px;line-height:1;cursor:pointer;transition:background .2s,color .2s}
+.pl-chat-close:hover{background:#ffffff24;color:#fff}
+
+.pl-chat-body{flex:1;overflow-y:auto;padding:16px 14px 12px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth;background:radial-gradient(ellipse at 50% -10%,#e9f4ee 0%,transparent 60%),#f7faf8}
+.pl-chat-body::-webkit-scrollbar{width:8px}
+.pl-chat-body::-webkit-scrollbar-thumb{background:#cfddd4;border-radius:8px}
+
+.pl-msg{display:flex;gap:8px;max-width:88%;animation:plMsgIn .35s cubic-bezier(.16,1,.3,1) both}
+@keyframes plMsgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.pl-msg-bot{align-self:flex-start}
+.pl-msg-user{align-self:flex-end;flex-direction:row-reverse}
+.pl-msg-dot{width:26px;height:26px;flex:none;border-radius:9px;display:grid;place-items:center;font-size:12px;background:#122e35;color:#8fe1bf;margin-top:2px}
+.pl-msg-user .pl-msg-dot{background:#e8f5ef;color:#17624f}
+.pl-bubble{padding:10px 12px;border-radius:14px;font-size:12px;line-height:1.55;color:#243b33;background:#fff;border:1px solid #e4ebe7;box-shadow:0 2px 6px #273c3008;overflow-wrap:anywhere}
+.pl-msg-bot .pl-bubble{border-radius:4px 14px 14px 14px}
+.pl-msg-user .pl-bubble{border-radius:14px 4px 14px 14px;background:#17624f;border-color:#17624f;color:#eefaf3}
+.pl-bubble b{color:#0f4c3c}
+.pl-msg-user .pl-bubble b{color:#b9f0d2}
+.pl-bubble .pl-mini{display:block;margin-top:6px;color:#9aa8a1;font-size:9px;letter-spacing:.4px}
+.pl-msg-user .pl-bubble .pl-mini{color:#9fd3b8}
+
+.pl-typing{display:inline-flex;gap:4px;padding:12px 14px}
+.pl-typing i{width:6px;height:6px;border-radius:50%;background:#8fa89d;animation:plTyping 1.15s infinite ease-in-out}
+.pl-typing i:nth-child(2){animation-delay:.16s}
+.pl-typing i:nth-child(3){animation-delay:.32s}
+@keyframes plTyping{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+
+.pl-chat-chips{display:flex;gap:6px;padding:8px 12px;overflow-x:auto;border-top:1px solid #e7ede9;background:#fbfdfc;scrollbar-width:none}
+.pl-chat-chips::-webkit-scrollbar{display:none}
+.pl-chip{flex:none;border:1px solid #dfe8e2;background:#fff;color:#3c5f51;font-size:10px;font-weight:700;padding:7px 11px;border-radius:100px;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.pl-chip:hover{border-color:#57c29b;color:#0f4c3c;background:#eef8f2}
+
+.pl-chat-inputbar{display:flex;gap:8px;padding:11px 12px;border-top:1px solid #e7ede9;background:#fff}
+.pl-chat-inputbar input{flex:1;border:1px solid #e4ebe7;border-radius:11px;background:#fbfdfc;padding:11px 13px;font-size:12px;color:#243b33;outline:none;transition:border-color .2s,box-shadow .2s;min-width:0}
+.pl-chat-inputbar input:focus{border-color:#57c29b;box-shadow:0 0 0 3px #57c29b26}
+.pl-chat-inputbar input::placeholder{color:#a9b8b0}
+.pl-chat-send{flex:none;width:42px;height:42px;border:0;border-radius:11px;display:grid;place-items:center;color:#0b3a2e;background:linear-gradient(140deg,#8fe1bf,#57c29b);cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 12px #2f9c7740}
+.pl-chat-send:hover{transform:translateY(-1px);box-shadow:0 8px 18px #2f9c7755}
+.pl-chat-send:active{transform:scale(.93)}
+.pl-chat-send:focus-visible{outline:3px solid #e5b04d;outline-offset:2px}
+
+@media (max-width:560px){
+  .pl-chat-panel{right:12px;bottom:88px;width:calc(100vw - 24px);height:min(72vh,600px)}
+  .pl-chat-fab{right:14px;bottom:14px}
+  .pl-chat-tooltip{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .pl-chat-fab::after,.pl-chat-heading small i{animation:none}
+  .pl-chat-panel,.pl-msg{transition:none;animation:none}
+}
+@media print{.pl-chat-fab,.pl-chat-panel,.pl-chat-tooltip{display:none!important}}
