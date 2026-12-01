@@ -1,0 +1,131 @@
+/* ============================================================================
+   PharmaLead AI · Leave-Coverage page styles
+   Dark Glass Edition — palette sampled from motion.css so the page sits inside
+   the workspace without visual seams.
+
+   Everything is scoped under #leaveView (and the nav badge under .nav), so no
+   rule here can restyle Overview, Leads, Opportunities, Representatives,
+   Copilot, Insights, Privacy, the drawer, the modals or the chatbot.
+   ========================================================================== */
+
+/* ---------- page shell ---------- */
+#leaveView{padding-bottom:34px}
+
+#leaveView .leave-head{align-items:flex-start;gap:18px;flex-wrap:wrap}
+#leaveView .leave-head h2{color:#e9fbf2}
+#leaveView .leave-head p{color:#88aa9c}
+#leaveView .leave-head-side{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#leaveView .leave-tag{font-size:9px;letter-spacing:.9px;font-weight:800;color:#a9e6c5;
+  background:#8fe8bf14;border:1px solid #8de6bc33;padding:7px 11px;border-radius:999px;white-space:nowrap}
+
+/* ---------- KPI strip ---------- */
+#leaveView .leave-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+#leaveView .kpi{background:linear-gradient(135deg,#c8ffe91d,#a4eee60a);border:1px solid #cbffea2c;
+  border-radius:12px;padding:14px 15px;box-shadow:inset 0 1px #e5fff230,0 14px 36px #000e142e;
+  backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px)}
+#leaveView .kpi .lab{font-size:9px;letter-spacing:.9px;color:#8fb4a4;font-weight:750}
+#leaveView .kpi .val{font-size:23px;font-weight:750;letter-spacing:-.6px;margin-top:4px;color:#f1fff8}
+#leaveView .kpi .note{font-size:10.5px;color:#81a79a;margin-top:2px}
+#leaveView .kpi.warn .val{color:#ecc57e}
+#leaveView .kpi.bad  .val{color:#f0a3a3}
+#leaveView .kpi.good .val{color:#8de6bc}
+
+/* ---------- banner ---------- */
+#leaveView .leave-banner-slot{margin-bottom:14px}
+#leaveView .leave-banner{display:flex;gap:11px;align-items:flex-start;padding:12px 15px;
+  border-radius:12px;font-size:12px;line-height:1.6;border:1px solid}
+#leaveView .leave-banner.ok{background:#8fe8bf12;border-color:#9fe8c433;color:#b9efd2}
+#leaveView .leave-banner.warn{background:#ffd48a10;border-color:#f0d7a02e;color:#eed3a1}
+#leaveView .leave-banner .ic{font-size:14px;line-height:1.45}
+#leaveView .leave-banner b{font-weight:750;color:#f2fff9}
+#leaveView .leave-banner.warn b{color:#fbe6bd}
+
+/* ---------- layout ---------- */
+#leaveView .leave-grid{display:grid;grid-template-columns:290px 1fr;gap:14px;align-items:start}
+#leaveView .leave-card{min-width:0}
+#leaveView .leave-card .leave-card-head{display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:15px 17px 0}
+#leaveView .leave-card .leave-card-head h3{font-size:10px;letter-spacing:1.1px;color:#8fb4a4;margin:0;font-weight:800}
+#leaveView .leave-hint{font-size:9px;letter-spacing:.6px;color:#7d9f92;text-transform:uppercase;font-weight:700}
+#leaveView .leave-count{font-size:9px;background:#a7f4cf22;color:#afe9cb;border-radius:5px;padding:3px 6px;font-weight:750}
+#leaveView .leave-card .leave-card-body{padding:11px 14px 14px}
+#leaveView .leave-card + .leave-card{margin-top:12px}
+
+/* ---------- scenario radios ---------- */
+#leaveView .leave-scenario{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;
+  border:1px solid #bde6d32c;cursor:pointer;font-size:12px;margin-bottom:7px;
+  background:#ddffef0b;transition:background .18s,border-color .18s,box-shadow .18s}
+#leaveView .leave-scenario:hover{background:#defff01c}
+#leaveView .leave-scenario.on{background:#8fe8bf1a;border-color:#8de6bc88;box-shadow:inset 0 0 0 1px #8de6bc33}
+#leaveView .leave-scenario b{font-weight:650;color:#e6f8ef}
+#leaveView .leave-scenario small{display:block;color:#8bac9c;font-size:10.5px;margin-top:2px;line-height:1.35}
+#leaveView .leave-radio{width:14px;height:14px;border-radius:50%;border:1.6px solid #7fa89a;flex:none}
+#leaveView .leave-scenario.on .leave-radio{border:4.5px solid #8de6bc}
+
+/* ---------- representative rows ---------- */
+#leaveView .leave-rep{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:8px 9px;border-radius:9px;font-size:12px;border:1px solid transparent;transition:background .18s,border-color .18s}
+#leaveView .leave-rep:hover{background:#bdffe312}
+#leaveView .leave-rep.on{background:#ff9e8c14;border-color:#f0b1a433}
+#leaveView .leave-rep .who{display:flex;align-items:center;gap:9px;min-width:0}
+#leaveView .leave-rep b{color:#e3f7ed;font-weight:650;display:block}
+#leaveView .leave-rep small{color:#8bac9c;font-size:10px;display:block;margin-top:1px}
+#leaveView .leave-rep .av{width:26px;height:26px;border-radius:8px;background:#1d4a44;color:#c9f2dd;
+  display:grid;place-items:center;font-size:9.5px;font-weight:700;flex:none}
+#leaveView .leave-rep.on .av{background:#5c3b3b;color:#f6d9d4}
+#leaveView .leave-switch{width:32px;height:18px;border-radius:999px;background:#25504a;position:relative;flex:none;transition:.18s}
+#leaveView .leave-switch::after{content:"";position:absolute;top:2.5px;left:2.5px;width:13px;height:13px;border-radius:50%;
+  background:#e8fff5;box-shadow:0 1px 2px rgba(0,0,0,.35);transition:.18s}
+#leaveView .leave-rep.on .leave-switch{background:#a9696b}
+#leaveView .leave-rep.on .leave-switch::after{left:16.5px}
+
+/* ---------- routing table ---------- */
+#leaveView .leave-table-body{padding-top:4px}
+#leaveView .leave-table-scroll{overflow-x:auto}
+#leaveView .leave-table{width:100%;border-collapse:collapse;font-size:11.5px;white-space:normal}
+#leaveView .leave-table th{text-align:left;font-size:9px;letter-spacing:.7px;color:#83ab99;font-weight:750;
+  padding:8px 10px;border-bottom:1px solid #c4ecda16;white-space:nowrap;background:none;text-transform:uppercase}
+#leaveView .leave-table td{padding:10px;border-top:1px solid #c4ecda16;vertical-align:top;color:#abc8ba}
+#leaveView .leave-table tr:first-child td{border-top:0}
+#leaveView .leave-table tbody tr{cursor:default}
+#leaveView .leave-table tbody tr:hover{background:#bdffe312}
+#leaveView .leave-org{font-weight:700;color:#e3f7ed}
+#leaveView .leave-org small{display:block;font-weight:400;color:#81a899;font-size:10px;margin-top:1px}
+#leaveView .leave-pill{display:inline-block;padding:2.5px 8px;border-radius:999px;font-size:9.5px;
+  font-weight:750;letter-spacing:.2px;white-space:nowrap}
+#leaveView .leave-pill.high{background:#ff9e8c1f;color:#f3b3a6}
+#leaveView .leave-pill.med{background:#ffd48a1c;color:#ecc57e}
+#leaveView .leave-pill.terr{background:#a6ffe012;color:#a9cdbe}
+#leaveView .leave-owner{font-weight:700;color:#dcf6e8}
+#leaveView .leave-owner.changed{color:#c9b8ff}
+#leaveView .leave-owner.none{color:#f0a3a3}
+#leaveView .leave-bar{height:4px;border-radius:999px;background:#b7f7d11c;overflow:hidden;width:70px;margin-top:4px}
+#leaveView .leave-bar i{display:block;height:100%;border-radius:999px;background:#99e7bd}
+#leaveView .leave-bar.low i{background:#e0bd78}
+#leaveView .leave-bar.vlow i{background:#e29a9a}
+#leaveView .leave-why{font-size:10px;color:#88ac9c;margin-top:3px;line-height:1.5;max-width:250px}
+#leaveView .leave-flag{font-size:10px;color:#e8c68b;margin-top:4px;line-height:1.5;max-width:240px}
+#leaveView .leave-flag.red{color:#f0a3a3}
+#leaveView .leave-matchnum{font-size:12.5px;font-weight:750;color:#d9f9e7}
+
+/* ---------- load chips + audit trail ---------- */
+#leaveView .leave-loads{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+#leaveView .leave-load{font-size:10px;border:1px solid #bde6d32c;border-radius:7px;padding:5px 8px;
+  color:#a9c8ba;background:#ddffef0b}
+#leaveView .leave-load b{color:#d9f5e6;font-weight:700}
+#leaveView .leave-load.away{background:#ff9e8c14;border-color:#f0b1a433;color:#eeb0a5;text-decoration:line-through}
+#leaveView .leave-log-wrap{border-top:1px solid #c4ecda16;margin-top:11px;padding-top:9px}
+#leaveView .leave-log-wrap summary{cursor:pointer;font-size:10.5px;color:#9dc0b0;font-weight:700;letter-spacing:.3px}
+#leaveView .leave-log{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;color:#a9cdbd;
+  line-height:1.75;margin-top:8px;white-space:pre-wrap}
+#leaveView .leave-foot{margin-top:13px;font-size:10.5px;color:#81a79a;line-height:1.6}
+
+/* ---------- sidebar badge (next to the nav label) ---------- */
+.nav .leave-nav-badge{font-size:9px;background:#ffd48a1f;color:#ecc57e;border-radius:5px;padding:2px 6px;font-weight:750}
+.nav .leave-nav-badge.ok{background:#a7f4cf22;color:#afe9cb}
+.nav .leave-nav-badge.hidden{display:none}
+
+@media(max-width:1100px){
+  #leaveView .leave-grid{grid-template-columns:1fr}
+  #leaveView .leave-kpis{grid-template-columns:repeat(2,1fr)}
+}

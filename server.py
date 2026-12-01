@@ -111,7 +111,7 @@ class Handler(BaseHTTPRequestHandler):
    rows=snapshot(); return self.send_json(recommend_rep({'territory':'','interest':''},rows))
   if path.startswith('/api/audit/'):
    c=connect(); rows=[dict(x) for x in c.execute('SELECT event,timestamp FROM audit WHERE lead_id=? ORDER BY id DESC LIMIT 20',(path.split('/')[-1],))]; c.close(); return self.send_json(rows)
-  files={'/':'index.html','/index.html':'index.html','/styles.css':'styles.css','/motion.css':'motion.css','/app.js':'app.js','/cinematic.js':'cinematic.js','/assets/life-sciences-hero.png':'assets/life-sciences-hero.png','/assets/workspace-atmosphere.png':'assets/workspace-atmosphere.png'}
+  files={'/':'index.html','/index.html':'index.html','/styles.css':'styles.css','/motion.css':'motion.css','/app.js':'app.js','/cinematic.js':'cinematic.js','/chatbot.css':'chatbot.css','/chatbot.js':'chatbot.js','/leave-view.css':'leave-view.css','/leave-view.js':'leave-view.js','/assets/life-sciences-hero.png':'assets/life-sciences-hero.png','/assets/workspace-atmosphere.png':'assets/workspace-atmosphere.png'}
   if path not in files: self.send_error(404); return
   f=ROOT/files[path]; data=f.read_bytes(); self.send_response(200); self.send_header('Content-Type',{'html':'text/html; charset=utf-8','css':'text/css; charset=utf-8','js':'text/javascript; charset=utf-8','png':'image/png'}[f.suffix[1:]]); self.send_header('Content-Length',str(len(data))); self.end_headers(); self.wfile.write(data)
  def do_POST(self):
